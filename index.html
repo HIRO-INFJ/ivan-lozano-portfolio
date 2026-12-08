@@ -217,6 +217,8 @@
   .films-stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; background: var(--bg); }
   .films-stage .cutframe { position: absolute; inset: 0; z-index: 6; background: #000; visibility: hidden; pointer-events: none; }
   .films-stage.cut .cutframe { visibility: visible; }
+  .reel { position: absolute; inset: 0; }
+  .film-info { display: contents; }
   .film { position: absolute; inset: 0; visibility: hidden; cursor: pointer; --fw: min(100%, calc((100svh - 330px) * 2.39)); }
   .film.on { visibility: visible; }
   .film-inner { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 84px var(--pad) 64px; }
@@ -423,6 +425,28 @@
   html[data-theme="classic"] .ig-cap, html[data-theme="classic"] .film-head, html[data-theme="classic"] .film-meta, html[data-theme="classic"] .casting-top, html[data-theme="classic"] .collabs .lbl, html[data-theme="classic"] .credits .role, html[data-theme="classic"] .postcredits, html[data-theme="classic"] .poster .ks, html[data-theme="classic"] .poster .bill, html[data-theme="classic"] .tbc small, html[data-theme="classic"] .casting-quote small, html[data-theme="classic"] .shot-tag, html[data-theme="classic"] footer { font-style: italic; font-size: 15px; letter-spacing: .08em; text-transform: none; }
   html[data-theme="classic"] .timeline .yr { font-family: var(--serif); font-size: 15px; }
   /* フィルモグラフィー: 1.37:1 の画面と中央の題名 */
+  /* Moderno: 6本をフィルムのコマとして横に並べ、スクロールで送る */
+  html:not([data-theme="classic"]) .films-stage { display: flex; align-items: center; padding-top: 56px; }
+  html:not([data-theme="classic"]) .films-stage.cut .cutframe { visibility: hidden; }
+  html:not([data-theme="classic"]) .reel { position: relative; inset: auto; display: flex; gap: 14px; padding: 36px 50vw; margin-bottom: 190px; background: #0a0a0b; border-block: 1px solid rgba(242,239,233,.08); transform: translateX(var(--x, 0px)); will-change: transform; }
+  html:not([data-theme="classic"]) .reel::before, html:not([data-theme="classic"]) .reel::after { content: ""; position: absolute; left: 0; right: 0; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Crect x='7' y='5' width='14' height='12' rx='2.5' fill='%23f2efe9' fill-opacity='.82'/%3E%3C/svg%3E") 0 0 / 28px 22px repeat-x; }
+  html:not([data-theme="classic"]) .reel::before { top: 6px; } html:not([data-theme="classic"]) .reel::after { bottom: 6px; }
+  html:not([data-theme="classic"]) .film { position: relative; inset: auto; flex: 0 0 var(--fw); visibility: visible; --fw: min(76vw, calc((100svh - 430px) * 2.39)); }
+  html:not([data-theme="classic"]) .film-inner { position: static; display: block; padding: 0; }
+  html:not([data-theme="classic"]) .film-head { width: auto; margin: 0 0 8px; font-size: 10px; }
+  html:not([data-theme="classic"]) .film-frame { width: 100%; transition: filter .35s; }
+  html:not([data-theme="classic"]) .film:not(.on) .film-frame { filter: grayscale(1) brightness(.4); }
+  html:not([data-theme="classic"]) .film:not(.on) .film-head { opacity: .45; }
+  html:not([data-theme="classic"]) .film-info { display: block; position: absolute; left: 0; right: 0; top: calc(100% + 64px); visibility: hidden; }
+  html:not([data-theme="classic"]) .film.on .film-info { visibility: visible; }
+  html:not([data-theme="classic"]) .films-stage.moving .film-info { visibility: hidden; }
+  html:not([data-theme="classic"]) .film-title { width: auto; margin: 0; padding: 0; font-size: clamp(40px, 5.4vw, 88px); text-shadow: none; }
+  html:not([data-theme="classic"]) .film-foot { width: auto; margin-top: 16px; }
+  html:not([data-theme="classic"]) .film-count { display: none; }
+  @media (max-width: 720px) {
+    html:not([data-theme="classic"]) .film { --fw: 84vw; }
+    html:not([data-theme="classic"]) .reel { margin-bottom: 230px; gap: 10px; }
+  }
   html[data-theme="classic"] .film { --fw: min(100%, calc((100svh - 380px) * 1.37)); }
   html[data-theme="classic"] .film-frame { aspect-ratio: 1.37 / 1; }
   html[data-theme="classic"] .film-frame::after { background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.6) 100%); box-shadow: inset 0 0 0 10px var(--bg), inset 0 0 0 11px rgba(239,231,214,.3); }
@@ -887,7 +911,7 @@ function renderFilms() {
   const n = WORKS.length, years = WORKS.map(w => w.year);
   $("#films").style.setProperty("--n", n);
   $("#filmoNote").textContent = t("work.note").replace("{n}", n).replace("{from}", Math.min(...years)).replace("{to}", Math.max(...years));
-  $("#filmsStage").innerHTML = WORKS.map((w, i) => `
+  $("#filmsStage").innerHTML = `<div class="reel" id="reel">` + WORKS.map((w, i) => `
     <article class="film wide" data-idx="${i}" data-video="${w.id}" data-title="${w.title}" aria-label="${w.title}" style="--fx:${w.fx}">
       <div class="film-inner">
         <div class="film-head"><span><b>${t("film.no")} ${pad2(i + 1)}</b> / ${pad2(n)}</span><span>${w.tag[lang]}</span></div>
@@ -898,14 +922,16 @@ function renderFilms() {
           </div>
           <span class="shot-tag"></span>
         </div>
-        <h3 class="film-title">${w.title}</h3>
-        <div class="film-foot">
-          <div class="film-meta"><span>${w.year}</span><span>${w.dur}</span><span>Dir. Iván Lozano</span></div>
-          <button type="button" class="btn solid">${t("film.watch")}</button>
+        <div class="film-info">
+          <h3 class="film-title">${w.title}</h3>
+          <div class="film-foot">
+            <div class="film-meta"><span>${w.year}</span><span>${w.dur}</span><span>Dir. Iván Lozano</span></div>
+            <button type="button" class="btn solid">${t("film.watch")}</button>
+          </div>
         </div>
       </div>
       <div class="film-count">${pad2(i + 1)} — ${pad2(n)}</div>
-    </article>`).join("") + `<div class="cutframe"></div>`;
+    </article>`).join("") + `</div><div class="cutframe"></div>`;
   $$("#filmsStage .film").forEach((el, i) => {
     splitWords($(".film-title", el));
     bestThumb(WORKS[i].id).then(src => { $("img", el).src = src; });
@@ -1023,7 +1049,10 @@ async function bgPlayer(slot, wrap, id, start) {
       events: {
         onReady: e => { e.target.mute(); e.target.playVideo(); res(p); },
         onStateChange: e => {
-          if (e.data === YT.PlayerState.PLAYING) setTimeout(() => wrap.classList.add("playing"), 1200);
+          // YouTube のボタン類が出ている間は見せない: 再生が落ち着いてから出し、止まったらすぐ隠す
+          clearTimeout(wrap._t);
+          if (e.data === YT.PlayerState.PLAYING) wrap._t = setTimeout(() => wrap.classList.add("playing"), 3200);
+          else wrap.classList.remove("playing");
           if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(start); e.target.playVideo(); }
         },
       },
@@ -1083,7 +1112,19 @@ function onScroll() {
     const prog = Math.max(0, Math.min(.9999, -fr.top / Math.max(1, fr.height - vh)));
     const i = Math.floor(prog * n), within = prog * n - i;
     const inView = fr.top < vh * .5 && fr.bottom > vh * .5;
-    showFilm(i, within < .5 ? "wide" : "close", inView);
+    if (theme === "classic") {
+      $("#reel").style.setProperty("--x", "0px");
+      showFilm(i, within < .5 ? "wide" : "close", inView);
+    } else {
+      // 各コマで止まって見せ、区間の最後の3割で次のコマへ送る
+      const m = within < .7 || i === n - 1 ? 0 : (within - .7) / .3;
+      const pos = i + (reduced ? Math.round(m) : m * m * (3 - 2 * m));
+      const fs = $$("#filmsStage .film"), step = fs.length > 1 ? fs[1].offsetLeft - fs[0].offsetLeft : 0;
+      const x = $("#filmsStage").clientWidth / 2 - (fs[0].offsetLeft + pos * step + fs[0].offsetWidth / 2);
+      $("#reel").style.setProperty("--x", `${x}px`);
+      $("#filmsStage").classList.toggle("moving", m > 0 && m < 1);
+      showFilm(Math.round(pos), within < .35 || m > 0 ? "wide" : "close", inView);
+    }
   }
 
   if (scrubWords.length) {
