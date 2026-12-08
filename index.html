@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="modern">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -484,268 +484,6 @@
   @media (prefers-reduced-motion: reduce) {
     body::after, .band .track, .edge .track, .holes, #intro .leader::before, .shot.on, .film.on .shot-wrap { animation: none !important; }
   }
-
-  /* =========================================================
-     Moderno: 編集ソフトの画面
-     VOICE 作り手の仕事場をそのまま見せる / IDEA 動画編集ソフト（プレビュー・ビン・インスペクター・タイムライン）
-     PICTURE プレビュー画面に作品が映り、スクロールで再生ヘッドが進む
-     COLOUR 黒に近い灰色のパネル、クリップごとの色、再生ヘッドは赤（red fox）
-     TYPE 画面の文字は Inter / 時間は JetBrains Mono / 映像の上の題名は Instrument Serif
-     ========================================================= */
-  html[data-theme="modern"] #nav, html[data-theme="modern"] main#top, html[data-theme="modern"] body > footer, html[data-theme="modern"] .hud { display: none; }
-  html[data-theme="classic"] #nle { display: none; }
-  .nle { --ui: #121214; --ui2: #19191c; --ui3: #232327; --uiline: #2c2c31; --uitx: #c9c6c0; --uimut: #807c76; --ph: #e0492f; }
-  .k-title { --kc: #b9822a; } .k-ig { --kc: #a23f6c; } .k-film { --kc: #2d6a8a; } .k-about { --kc: #567c3c; } .k-svc { --kc: #6f569b; } .k-contact { --kc: #c8432b; }
-  .k-gfx { --kc: #55514c; } .k-aud { --kc: #2f7a55; } .k-aud2 { --kc: #23604a; }
-  .nle-scroll { position: relative; }
-  .nle-app { position: sticky; top: 0; height: 100svh; min-height: 560px; display: grid; grid-template-columns: 220px minmax(0, 1fr) 300px; grid-template-rows: 46px minmax(0, 1fr) clamp(176px, 28svh, 250px); gap: 1px; background: #050506; color: var(--uitx); font-family: var(--sans); font-size: 12px; font-weight: 400; line-height: 1.45; overflow: hidden; }
-
-  /* 上のバー */
-  .nle-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 0 14px; background: var(--ui2); min-width: 0; }
-  .nle-logo { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-family: var(--serif); font-size: 21px; color: var(--fg); }
-  .nle-logo i { width: 9px; height: 9px; border-radius: 50%; background: var(--ph); animation: blink 1.2s steps(1) infinite; }
-  .nle-logo small { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--uimut); text-transform: uppercase; }
-  .nle-menu { display: flex; gap: 2px; margin-left: auto; min-width: 0; }
-  .nle-menu button { background: none; border: 0; color: var(--uimut); font: 500 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; padding: 9px 10px; border-radius: 4px; cursor: pointer; white-space: nowrap; }
-  .nle-menu button:hover { color: var(--fg); background: var(--ui3); }
-  .nle-menu button.cur { color: var(--fg); box-shadow: inset 0 -2px 0 var(--ph); border-radius: 0; }
-  .nle-tools { display: flex; gap: 8px; }
-  .nle-tools .lang, .nle-tools .theme { border-color: var(--uiline); font-size: 11px; }
-
-  /* パネル共通 */
-  .pane { background: var(--ui); display: flex; flex-direction: column; min-height: 0; min-width: 0; }
-  .pane-h { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; height: 28px; padding: 0 12px; background: var(--ui2); border-bottom: 1px solid var(--uiline); font-size: 11px; color: var(--uimut); white-space: nowrap; overflow: hidden; }
-  .pane-h b { color: var(--uitx); font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
-  .pane-h .tc { margin-left: auto; font-family: var(--mono); color: var(--ph); }
-
-  /* ビン（素材の一覧） */
-  .nle-bin ul { list-style: none; overflow: auto; padding: 6px; flex: 1 1 auto; }
-  .bin-it { width: 100%; display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 8px 8px; border: 0; border-radius: 4px; background: none; color: var(--uitx); font: 400 12px var(--sans); text-align: left; cursor: pointer; }
-  .bin-it .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .bin-it .du { font-family: var(--mono); font-size: 10px; color: var(--uimut); }
-  .bin-it .chip { width: 10px; height: 10px; border-radius: 2px; background: var(--kc); }
-  .bin-it:hover { background: var(--ui3); }
-  .bin-it.cur { background: #2b2b31; color: var(--fg); box-shadow: inset 2px 0 0 var(--ph); }
-  .bin-foot { padding: 10px 12px; border-top: 1px solid var(--uiline); font-size: 11px; color: var(--uimut); }
-  .bin-foot a { color: var(--uitx); }
-  .bin-foot a:hover { color: var(--ph); }
-
-  /* プレビュー画面 */
-  .mon-wrap { flex: 1 1 auto; min-height: 0; container-type: size; display: grid; place-items: center; padding: 10px; background: #09090a; }
-  .mon-screen { position: relative; width: min(100cqw, 100cqh * 16 / 9); aspect-ratio: 16 / 9; background: #000; overflow: hidden; color: var(--fg); container-type: inline-size; }
-  .mon-screen.cut::after { content: ""; position: absolute; inset: 0; z-index: 20; background: #000; }
-  .mp { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
-  .mp.on { visibility: visible; }
-  .mp:not(.on), .mp:not(.on) * { visibility: hidden !important; }
-  .mon-safe { position: absolute; inset: 5%; border: 1px dashed rgba(242,239,233,.13); pointer-events: none; z-index: 8; }
-  .mon-safe::before, .mon-safe::after { content: ""; position: absolute; left: 50%; top: 50%; background: rgba(242,239,233,.22); transform: translate(-50%, -50%); }
-  .mon-safe::before { width: 14px; height: 1px; } .mon-safe::after { width: 1px; height: 14px; }
-  .mon-tag { position: absolute; right: 6.5%; top: 7.5%; z-index: 9; font-family: var(--mono); font-size: max(9px, .95cqw); letter-spacing: .18em; text-transform: uppercase; color: rgba(242,239,233,.75); }
-  .mon-ctrl { flex: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; height: 42px; padding: 0 12px; background: var(--ui2); border-top: 1px solid var(--uiline); font-family: var(--mono); font-size: 12px; }
-  .mon-ctrl .tc { color: var(--ph); font-variant-numeric: tabular-nums; }
-  .mon-ctrl .tot { justify-self: end; color: var(--uimut); }
-  .tp { display: flex; gap: 6px; }
-  .tp button { width: 34px; height: 28px; display: grid; place-items: center; border-radius: 4px; border: 1px solid var(--uiline); background: var(--ui3); color: var(--uitx); cursor: pointer; }
-  .tp button:hover, .tp button:focus-visible { background: var(--ph); border-color: var(--ph); color: #fff; }
-  .tp svg { width: 12px; height: 12px; fill: currentColor; }
-  .mon-screen .btn { padding: max(9px, 1.05cqw) max(14px, 1.9cqw); font-size: max(10px, 1cqw); }
-
-  /* 1. 題名（オープニング） */
-  .mp-montage { position: absolute; inset: 0; }
-  .mp-montage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25), transparent 35%, rgba(0,0,0,.85)); }
-  .mp-intro .ttl { position: absolute; left: 7%; right: 7%; bottom: 10%; z-index: 3; }
-  .mp-intro .eb { font-family: var(--mono); font-size: max(9px, 1.15cqw); letter-spacing: .3em; text-transform: uppercase; color: rgba(242,239,233,.8); }
-  .mp-intro h2 { font-family: var(--serif); font-weight: 400; font-size: 12.5cqw; line-height: .86; letter-spacing: -.02em; margin: 1.2cqw 0 1.8cqw; }
-  .mp-intro h2 em { color: rgba(242,239,233,.62); }
-  .mp-intro p { max-width: 44ch; font-size: max(11px, 1.5cqw); line-height: 1.5; color: #d6d2cb; }
-  .mp-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 2.2cqw; }
-  .mp-hint { position: absolute; right: 7%; bottom: 10%; z-index: 3; font-family: var(--mono); font-size: max(9px, 1cqw); letter-spacing: .2em; text-transform: uppercase; color: rgba(242,239,233,.75); animation: blink 1.6s steps(1) infinite; }
-
-  /* 2. Instagram */
-  .mp-ig { padding: 3.6% 5% 3%; display: flex; flex-direction: column; gap: 1.8cqw; background: #0b0b0c; }
-  .ig-hd { display: flex; align-items: center; gap: 1.2cqw; font-family: var(--mono); font-size: max(9px, 1.1cqw); letter-spacing: .14em; text-transform: uppercase; }
-  .ig-hd svg { width: max(16px, 2cqw); height: max(16px, 2cqw); }
-  .ig-hd .ttl2 { font-family: var(--serif); font-size: 3.2cqw; letter-spacing: 0; text-transform: none; color: var(--fg); margin-right: auto; }
-  .ig-hd .ttl2 em { color: var(--uimut); }
-  .ig-hd button { width: max(26px, 3cqw); height: max(26px, 3cqw); border-radius: 50%; border: 1px solid var(--uiline); background: none; color: var(--fg); cursor: pointer; }
-  .ig-hd button:hover { background: var(--fg); color: var(--bg); }
-  .mp-ig-row { display: flex; gap: 1.6cqw; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .mp-ig-row::-webkit-scrollbar { display: none; }
-  .mp-ig-row .ig-item { flex: 0 0 29cqw; scroll-snap-align: start; }
-  .mp-ig-row .ig-cap { margin-top: .8cqw; padding-top: .8cqw; font-size: max(9px, .9cqw); }
-
-  /* 3. 作品 */
-  .mf { position: absolute; inset: 0; transform-origin: var(--fx, 50% 45%); }
-  .mp.close .mf { transform: scale(1.38); }
-  .mf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--grade); }
-  .mp .bgvid.playing { visibility: visible; }
-  .mp-film::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.2), transparent 30%, transparent 45%, rgba(0,0,0,.85)); }
-  .mf-lower { position: absolute; left: 7%; right: 7%; bottom: 10%; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .6cqw 2.4cqw; }
-  .mf-no { grid-column: 1 / -1; font-family: var(--mono); font-size: max(9px, 1.05cqw); letter-spacing: .24em; text-transform: uppercase; color: var(--ph); }
-  .mf-title { font-family: var(--serif); font-weight: 400; font-size: 8.4cqw; line-height: .92; letter-spacing: -.02em; }
-  .mf-meta { grid-column: 1; font-family: var(--mono); font-size: max(9px, 1cqw); letter-spacing: .2em; text-transform: uppercase; color: rgba(242,239,233,.72); }
-  .mf-lower .btn { grid-column: 2; grid-row: 2 / 4; }
-
-  /* 4. 監督 */
-  .mp-about { display: grid; grid-template-columns: 25cqw minmax(0, 1fr); gap: 4.5cqw; align-items: center; padding: 5% 7.5%; background: radial-gradient(ellipse at 18% 35%, #1f1b17, #0b0b0c 70%); }
-  .ab-id { text-align: center; }
-  .ab-id img { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 .7cqw #0b0b0c, 0 0 0 calc(.7cqw + 1px) rgba(224,73,47,.7); }
-  .ab-id b { display: block; margin-top: 2.2cqw; font-family: var(--serif); font-weight: 400; font-size: 3.1cqw; line-height: 1; color: var(--fg); }
-  .ab-id span { display: block; margin-top: .8cqw; font-family: var(--mono); font-size: max(8px, .9cqw); letter-spacing: .16em; text-transform: uppercase; color: var(--uimut); }
-  .ab-big { font-family: var(--serif); font-size: 3.5cqw; line-height: 1.16; }
-  .ab-big .sw { color: rgba(242,239,233,.18); }
-  .ab-big .sw.lit { color: var(--fg); }
-  .ab-big .sw.em { font-style: italic; }
-  .ab-big .sw.em.lit { color: var(--ph); }
-  .ab-q { margin-top: 2.2cqw; font-family: var(--mono); font-size: max(9px, 1.05cqw); letter-spacing: .1em; color: var(--uimut); }
-
-  /* 5. 依頼（撮りたいシーンを選ぶ） */
-  .mp-svc { padding: 3.6% 5% 3.4%; display: flex; flex-direction: column; gap: 1.6cqw; background: #0d0d0f; }
-  .sv-hd { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; }
-  .sv-hd h3 { font-family: var(--serif); font-weight: 400; font-size: 4.2cqw; line-height: 1; }
-  .sv-hd h3 em { color: var(--uimut); }
-  .sv-hd .st { font-family: var(--mono); font-size: max(8px, .9cqw); letter-spacing: .2em; text-transform: uppercase; color: var(--ph); border: 1px solid var(--ph); padding: .5cqw 1cqw; transform: rotate(-4deg); white-space: nowrap; }
-  .sv-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.3cqw; }
-  .sv { position: relative; display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--uiline); background: #151518; color: var(--fg); text-align: left; cursor: pointer; padding: 0; font-family: var(--sans); overflow: hidden; }
-  .sv .pic { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
-  .sv .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.62); }
-  .sv:hover .pic img, .sv.sel .pic img { filter: var(--grade); }
-  .sv-t { padding: 1.1cqw 1.2cqw 1.3cqw; display: flex; flex-direction: column; gap: .5cqw; }
-  .sv-t small { font-family: var(--mono); font-size: max(8px, .8cqw); letter-spacing: .1em; text-transform: uppercase; color: var(--uimut); }
-  .sv-t b { font-family: var(--serif); font-weight: 400; font-size: 2.3cqw; line-height: 1.05; }
-  .sv .ck { position: absolute; right: 1cqw; top: 1cqw; z-index: 2; width: max(20px, 2.3cqw); height: max(20px, 2.3cqw); border-radius: 50%; border: 1px solid rgba(242,239,233,.65); display: grid; place-items: center; font-size: max(10px, 1.1cqw); color: transparent; background: rgba(0,0,0,.45); }
-  .sv.sel { border-color: var(--ph); box-shadow: inset 0 0 0 1px var(--ph); }
-  .sv.sel .ck { background: var(--ph); border-color: var(--ph); color: #fff; }
-  .sv-hint { font-family: var(--mono); font-size: max(8px, .9cqw); letter-spacing: .14em; text-transform: uppercase; color: var(--uimut); }
-
-  /* 6. 書き出し（連絡） */
-  .mp-contact { display: grid; place-items: center; align-content: center; gap: 2cqw; padding: 4%; background: radial-gradient(ellipse at 50% 40%, #1c1512, #0b0b0c 70%); }
-  .ex-win { width: min(100%, 62cqw); border: 1px solid var(--uiline); background: #16161a; box-shadow: 0 2cqw 6cqw rgba(0,0,0,.6); }
-  .ex-bar { display: flex; justify-content: space-between; gap: 10px; padding: .9cqw 1.4cqw; background: #202025; font-family: var(--mono); font-size: max(9px, .9cqw); color: var(--uimut); }
-  .ex-body { padding: 2.2cqw 3cqw 2.4cqw; }
-  .ex-k { font-family: var(--mono); font-size: max(8px, .9cqw); letter-spacing: .24em; text-transform: uppercase; color: var(--ph); }
-  .ex-title { font-family: var(--serif); font-weight: 400; font-size: 4.3cqw; line-height: 1.02; margin: .9cqw 0 1.3cqw; }
-  .ex-title em { color: var(--ph); font-style: italic; }
-  .ex-bill { font-size: max(11px, 1.25cqw); line-height: 1.55; color: var(--uitx); }
-  .ex-bill b { color: var(--fg); font-weight: 500; }
-  .ex-prog { margin-top: 1.8cqw; height: 6px; background: #27272c; border-radius: 3px; overflow: hidden; }
-  .ex-prog span { display: block; height: 100%; width: 0; background: var(--ph); }
-  .ex-st { margin-top: .8cqw; font-family: var(--mono); font-size: max(9px, .95cqw); color: var(--uimut); letter-spacing: .06em; }
-  .mp-contact.done .ex-st { color: #6fd08f; }
-  .ex-row { display: flex; align-items: center; gap: 2cqw; flex-wrap: wrap; margin-top: 1.8cqw; }
-  .ex-mail { font-family: var(--mono); font-size: max(10px, 1.05cqw); color: var(--uitx); border-bottom: 1px solid var(--uiline); }
-  .ex-mail:hover { color: var(--ph); }
-  .ex-tbc { font-family: var(--serif); font-style: italic; font-size: 2.8cqw; color: var(--fg); }
-  .ex-tbc .dots span { animation: dot 1.5s steps(1) infinite; }
-  .ex-tbc .dots span:nth-child(2) { animation-delay: .25s; } .ex-tbc .dots span:nth-child(3) { animation-delay: .5s; }
-
-  /* インスペクター（いま映っているものの情報） */
-  .insp { flex: 1 1 auto; overflow: auto; padding: 14px 16px 20px; display: flex; flex-direction: column; gap: 14px; scrollbar-width: thin; scrollbar-color: var(--uiline) transparent; }
-  .insp .kind { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--uimut); }
-  .insp .kind::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--kc); }
-  .insp h4 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.05; color: var(--fg); }
-  .kv { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 7px 10px; font-size: 12px; }
-  .kv dt { color: var(--uimut); }
-  .kv dd { color: var(--uitx); overflow-wrap: anywhere; }
-  .insp a:not(.btn) { color: var(--fg); border-bottom: 1px solid var(--uiline); }
-  .insp a:not(.btn):hover { color: var(--ph); border-color: var(--ph); }
-  .insp p { font-size: 12.5px; line-height: 1.6; color: var(--uitx); }
-  .insp p em { color: var(--fg); }
-  .insp .sec { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--uimut); border-top: 1px solid var(--uiline); padding-top: 12px; }
-  .insp .btn { align-self: flex-start; padding: 11px 18px; font-size: 11px; }
-  .insp .btns { display: flex; gap: 8px; flex-wrap: wrap; }
-  .tl2 { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-  .tl2 li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; font-size: 12px; color: var(--uitx); }
-  .tl2 .y { font-family: var(--mono); font-size: 11px; color: var(--ph); }
-  .tl2 small { display: block; color: var(--uimut); font-size: 11px; }
-  .chips2 { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chips2 span { border: 1px solid var(--uiline); padding: 3px 9px; border-radius: 99px; font-size: 11px; color: var(--uitx); }
-  .insp .plan { font-family: var(--serif); font-size: 21px; line-height: 1.2; color: var(--fg); }
-  .insp .plan em { color: var(--uimut); font-size: 15px; }
-
-  /* タイムライン */
-  .nle-tl { grid-column: 1 / -1; }
-  .tl-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 56px minmax(0, 1fr); }
-  .tl-heads, .tl-area { display: grid; grid-template-rows: 40px repeat(4, minmax(0, 1fr)); }
-  .tl-heads { border-right: 1px solid var(--uiline); background: var(--ui2); }
-  .th { display: flex; align-items: center; gap: 6px; padding: 0 10px; font-family: var(--mono); font-size: 11px; color: var(--uimut); border-bottom: 1px solid #1c1c20; }
-  .th i { width: 6px; height: 6px; border-radius: 50%; background: #3a3a40; }
-  .tl-area { position: relative; margin: 0 14px 0 8px; }
-  .ruler { position: relative; border-bottom: 1px solid var(--uiline); }
-  .ruler i { position: absolute; bottom: 0; width: 1px; height: 5px; background: #48484e; }
-  .ruler i.maj { height: 10px; background: #76767d; }
-  .ruler i span { position: absolute; left: 4px; bottom: 9px; font-family: var(--mono); font-size: 9.5px; font-style: normal; color: var(--uimut); white-space: nowrap; }
-  .mk { position: absolute; top: 3px; border: 0; background: none; cursor: pointer; padding: 0; }
-  .mk span { display: block; padding: 1px 7px 1px 5px; background: #2a2a30; border-left: 2px solid var(--ph); font: 500 10px var(--sans); color: var(--uitx); white-space: nowrap; letter-spacing: .03em; }
-  .mk:hover span, .mk:focus-visible span { background: var(--ph); color: #fff; }
-  .lane { position: relative; border-bottom: 1px solid #1c1c20; min-height: 0; }
-  .clip { position: absolute; top: 3px; bottom: 3px; border: 0; border-radius: 3px; background-color: var(--kc); background-size: auto 100%; background-repeat: repeat-x; color: #fff; font: 500 10.5px var(--sans); text-align: left; padding: 0 6px; overflow: hidden; white-space: nowrap; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
-  .clip[data-thumb]::before { content: ""; position: absolute; inset: 0; background: var(--kc); opacity: .55; }
-  .clip > span { position: relative; z-index: 1; display: block; overflow: hidden; text-overflow: ellipsis; line-height: 1; padding-top: 4px; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
-  button.clip:hover { filter: brightness(1.18); }
-  .clip.cur { box-shadow: inset 0 0 0 2px #fff; }
-  .clip.sm { cursor: default; font-size: 9.5px; }
-  .lane.a1 { color: #3fae72; background: rgba(47,122,85,.14); }
-  .lane.a1 svg { position: absolute; left: 0; top: 3px; width: 100%; height: calc(100% - 6px); }
-  .lane.a1 path { stroke: currentColor; fill: none; }
-  .playhead { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: var(--ph); z-index: 5; pointer-events: none; }
-  .playhead b { position: absolute; top: 0; left: 50%; width: 13px; height: 15px; transform: translateX(-50%); background: var(--ph); clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%); }
-
-  @media (max-width: 1180px) { .nle-logo small { display: none; } }
-  @media (max-width: 960px) { .nle-menu { visibility: hidden; } }
-  @media (max-width: 1100px) {
-    .nle-app { grid-template-columns: 0 minmax(0, 1fr) 280px; }
-    .nle-bin { display: none; }
-    .nle-menu button { padding: 9px 7px; letter-spacing: .04em; }
-  }
-  @media (max-width: 860px) {
-    .nle-app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 46px 52svh minmax(0, 1fr) 104px; }
-    .nle-menu, .nle-logo small, .nle-mon .pane-h, .nle-insp > .pane-h, .tl-hd { display: none; }
-    .nle-tools { margin-left: auto; }
-    .nle-logo { font-size: 18px; }
-    .mon-wrap { padding: 0; container-type: normal; }
-    .mon-screen { width: 100%; height: 100%; aspect-ratio: auto; }
-    .mon-ctrl { height: 38px; }
-    .insp { padding: 12px 16px 16px; gap: 10px; }
-    .insp h4 { font-size: 22px; }
-    .insp .opt { display: none; }
-    .tl-heads, .tl-area { grid-template-rows: 24px repeat(2, minmax(0, 1fr)); }
-    .th.v2, .th.a2, .lane.v2, .lane.a2, .ruler i span { display: none; }
-    .tl-body { grid-template-columns: 40px minmax(0, 1fr); }
-    .th { padding: 0 8px; font-size: 10px; }
-    .mk span { font-size: 0; width: 8px; height: 12px; padding: 0; }
-    .tl-area { margin: 0 10px 0 6px; }
-    .clip { font-size: 9px; padding: 0 3px; }
-    .mp-intro h2 { font-size: 19cqw; }
-    .mp-intro p { font-size: 14px; }
-    .mp-hint { top: 7%; bottom: auto; right: 7%; }
-    .mp-row .btn, .mf-lower .btn { font-size: 11px; padding: 11px 16px; }
-    .mf-title { font-size: 11cqw; }
-    .mf-lower { grid-template-columns: minmax(0, 1fr); }
-    .mf-lower .btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 2cqw; }
-    .mf-no, .mf-meta { font-size: 10px; }
-    .mp-ig-row .ig-item { flex-basis: 46cqw; }
-    .ig-hd .ttl2 { font-size: 6cqw; }
-    .mp-about { grid-template-columns: 1fr; gap: 4cqw; align-content: center; padding: 6% 7%; }
-    .ab-id { display: flex; align-items: center; gap: 4cqw; text-align: left; }
-    .ab-id img { width: 22cqw; }
-    .ab-id b { margin-top: 0; font-size: 6cqw; }
-    .ab-big { font-size: 6.2cqw; }
-    .ab-q { font-size: 11px; }
-    .sv-hd h3 { font-size: 7.5cqw; }
-    .sv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .sv-t small { display: none; }
-    .sv-t b { font-size: 4.6cqw; }
-    .sv-t { padding: 2cqw; }
-    .ex-win { width: 100%; }
-    .ex-title { font-size: 7.4cqw; }
-    .ex-bill { font-size: 12px; }
-    .ex-tbc { font-size: 5cqw; }
-  }
-  .nle-bin { grid-column: 1; grid-row: 2; } .nle-mon { grid-column: 2; grid-row: 2; } .nle-insp { grid-column: 3; grid-row: 2; } .nle-tl { grid-row: 3; }
-  @media (max-width: 860px) {
-    .nle-mon { grid-column: 1; grid-row: 2; } .nle-insp { grid-column: 1; grid-row: 3; } .nle-tl { grid-column: 1; grid-row: 4; }
-  }
 </style>
 </head>
 <body>
@@ -784,59 +522,6 @@
     </div>
   </div>
 </header>
-
-
-<!-- MODERNO: 編集ソフトの画面。スクロールで再生ヘッドが進む -->
-<div class="nle" id="nle">
-  <div class="nle-scroll" id="nleScroll">
-    <div class="nle-app">
-      <header class="nle-bar">
-        <div class="nle-logo"><i aria-hidden="true"></i>Iván Lozano<small data-i18n="nle.project"></small></div>
-        <nav class="nle-menu" id="nleMenu" aria-label="Secciones / Sections"></nav>
-        <div class="nle-tools">
-          <div class="theme" role="group" aria-label="Estilo / Style">
-            <button type="button" data-theme-btn="modern" aria-pressed="true" data-i18n="theme.modern"></button>
-            <button type="button" data-theme-btn="classic" aria-pressed="false" data-i18n="theme.classic"></button>
-          </div>
-          <div class="lang" role="group" aria-label="Idioma / Language">
-            <button type="button" data-lang="es" aria-pressed="true">ES</button>
-            <button type="button" data-lang="en" aria-pressed="false">EN</button>
-          </div>
-        </div>
-      </header>
-
-      <aside class="pane nle-bin">
-        <div class="pane-h"><b data-i18n="nle.bin"></b><span id="binCount"></span></div>
-        <ul id="nleBin"></ul>
-        <div class="bin-foot"><a href="https://www.youtube.com/@ivanlozanofilms" target="_blank" rel="noopener">YouTube ↗</a> · <a href="https://www.instagram.com/ivanlozanofilms/" target="_blank" rel="noopener">Instagram ↗</a></div>
-      </aside>
-
-      <section class="pane nle-mon" aria-live="polite">
-        <div class="pane-h"><span data-i18n="nle.program"></span><b id="monName"></b></div>
-        <div class="mon-wrap"><div class="mon-screen" id="monScreen"></div></div>
-        <div class="mon-ctrl">
-          <span class="tc" id="monTc">00:00:00:00</span>
-          <div class="tp">
-            <button type="button" id="tpPrev" aria-label="Anterior / Previous"><svg viewBox="0 0 12 12"><path d="M1 1h2v10H1zM11 1v10L4 6z"/></svg></button>
-            <button type="button" id="tpPlay" aria-label="Reproducir / Play"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></button>
-            <button type="button" id="tpNext" aria-label="Siguiente / Next"><svg viewBox="0 0 12 12"><path d="M9 1h2v10H9zM1 1v10l7-5z"/></svg></button>
-          </div>
-          <span class="tot" id="monTot"></span>
-        </div>
-      </section>
-
-      <aside class="pane nle-insp">
-        <div class="pane-h"><b data-i18n="nle.insp"></b></div>
-        <div class="insp" id="nleInsp"></div>
-      </aside>
-
-      <section class="pane nle-tl">
-        <div class="pane-h tl-hd"><b data-i18n="nle.timeline"></b><span data-i18n="nle.seq"></span><span class="tc" id="tlTc">00:00:00:00</span></div>
-        <div class="tl-body" id="tlBody"></div>
-      </section>
-    </div>
-  </div>
-</div>
 
 <main id="top">
   <!-- PRÓLOGO -->
@@ -1073,15 +758,6 @@ const I18N = {
     "post.cta": "Escribamos el guion ✉", "post.subject": "Nuevo proyecto — secuela",
     "post.tbc": "Continuará", "post.tbcSub": "El próximo capítulo empieza con tu mensaje",
     "footer": "Filmmaker — Videoclips y spots creativos",
-    "nle.project": "Proyecto · Portfolio", "nle.bin": "Proyecto", "nle.items": "elementos",
-    "nle.program": "Programa ·", "nle.insp": "Inspector", "nle.timeline": "Línea de tiempo", "nle.seq": "Secuencia 01", "nle.home": "Inicio",
-    "nle.c.intro": "Iván Lozano — Título", "nle.c.ig": "Cartelera · Instagram", "nle.c.about": "El director", "nle.c.svc": "Hoja de rodaje", "nle.c.contact": "Exportar · Tu próxima historia",
-    "nle.kind.title": "Título", "nle.kind.ig": "Instagram", "nle.kind.film": "Película", "nle.kind.about": "Perfil", "nle.kind.svc": "Servicios", "nle.kind.contact": "Contacto",
-    "nle.k.role": "Oficio", "nle.k.loc": "Desde", "nle.v.loc": "España", "nle.k.formats": "Formatos", "nle.k.src": "Fuente", "nle.k.clips": "Clips", "nle.k.last": "Último",
-    "nle.k.year": "Año", "nle.k.dur": "Duración", "nle.k.type": "Tipo", "nle.k.dir": "Dirección", "nle.k.bio": "Trayectoria",
-    "nle.scroll": "Desliza para reproducir ↓", "nle.pick": "Toca las escenas que quieres rodar",
-    "nle.export": "Exportar", "nle.file": "tu-proxima-historia.mov", "nle.render": "Renderizando", "nle.ready": "✓ Listo para rodar — solo falta tu mensaje", "nle.yt": "YouTube ↗",
-    "nle.t.title": "Título", "nle.t.lower": "Rótulo", "nle.t.credits": "Créditos", "nle.t.music": "Música", "nle.t.ambient": "Ambiente",
     "modal.close": "Cerrar ✕",
   },
   en: {
@@ -1121,15 +797,6 @@ const I18N = {
     "post.cta": "Let's write the script ✉", "post.subject": "New project — the sequel",
     "post.tbc": "To be continued", "post.tbcSub": "The next chapter starts with your message",
     "footer": "Filmmaker — Music videos & creative spots",
-    "nle.project": "Project · Portfolio", "nle.bin": "Project", "nle.items": "items",
-    "nle.program": "Program ·", "nle.insp": "Inspector", "nle.timeline": "Timeline", "nle.seq": "Sequence 01", "nle.home": "Start",
-    "nle.c.intro": "Iván Lozano — Title", "nle.c.ig": "Now showing · Instagram", "nle.c.about": "The director", "nle.c.svc": "Call sheet", "nle.c.contact": "Export · Your next story",
-    "nle.kind.title": "Title", "nle.kind.ig": "Instagram", "nle.kind.film": "Film", "nle.kind.about": "Profile", "nle.kind.svc": "Services", "nle.kind.contact": "Contact",
-    "nle.k.role": "Craft", "nle.k.loc": "Based in", "nle.v.loc": "Spain", "nle.k.formats": "Formats", "nle.k.src": "Source", "nle.k.clips": "Clips", "nle.k.last": "Latest",
-    "nle.k.year": "Year", "nle.k.dur": "Length", "nle.k.type": "Type", "nle.k.dir": "Director", "nle.k.bio": "Path",
-    "nle.scroll": "Scroll to play ↓", "nle.pick": "Tap the scenes you want to shoot",
-    "nle.export": "Export", "nle.file": "your-next-story.mov", "nle.render": "Rendering", "nle.ready": "✓ Ready to shoot — all it needs is your message", "nle.yt": "YouTube ↗",
-    "nle.t.title": "Title", "nle.t.lower": "Lower third", "nle.t.credits": "Credits", "nle.t.music": "Music", "nle.t.ambient": "Ambient",
     "modal.close": "Close ✕",
   },
 };
@@ -1327,7 +994,6 @@ function setLang(l) {
   buildScrub(); buildMarquee(); renderFilms(); renderTimeline(); renderServices();
   if (SHOTS.length && $("#heroMedia .shot")) cutTo(shotIdx);
   observeReveal(); onScroll(); updateScene();
-  renderNle();
 }
 
 /* ---------- 画面に入ったら、1カットずつ順に出す ---------- */
@@ -1479,14 +1145,12 @@ function openVideo(id, title) {
   frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title || "Video"}"></iframe>`;
   modal.classList.add("open"); document.body.classList.add("locked");
   Object.values(filmPlayers).forEach(pr => pr.then(p => { try { p.pauseVideo(); } catch (e) {} }));
-  Object.values(nlePlayers).forEach(pr => pr.then(p => { try { p.pauseVideo(); } catch (e) {} })); nlePlaying = -2;
 }
 function closeVideo() {
   if (!modal.classList.contains("open")) return;
   modal.classList.remove("open"); document.body.classList.remove("locked");
   frame.innerHTML = "";
   playingFilm = -2; onScroll();
-  if (nleCur >= 0 && NLE[nleCur].kind === "film") nlePlay(NLE[nleCur].i);
 }
 document.addEventListener("click", e => {
   const v = e.target.closest("[data-video]");
@@ -1525,7 +1189,6 @@ function applyTheme(th) {
   try { localStorage.setItem("theme", theme); } catch (e) {}
   const url = new URL(location.href); url.searchParams.set("theme", theme); history.replaceState(null, "", url);
   requestAnimationFrame(onScroll);
-  requestAnimationFrame(nleUpdate);
 }
 function switchTheme(th) {
   if (th === theme) return;
@@ -1535,297 +1198,6 @@ function switchTheme(th) {
   setTimeout(() => { applyTheme(th); setTimeout(() => f.classList.remove("on"), 90); }, 60);
 }
 $$("[data-theme-btn]").forEach(b => b.addEventListener("click", () => switchTheme(b.dataset.themeBtn)));
-
-
-/* =========================================================
-   Moderno: 編集ソフトの画面
-   ページのスクロールで再生ヘッドが進み、タイムラインのクリップ
-   （題名 → Instagram → 作品6本 → 監督 → 依頼 → 書き出し）が順に「再生」される
-   ========================================================= */
-const FPS = 25;
-const toSec = d => { const [m, s] = d.split(":").map(Number); return m * 60 + s; };
-const tcOf = x => { const f = Math.floor((x % 1) * FPS), s = Math.floor(x); return `${pad2(Math.floor(s / 3600))}:${pad2(Math.floor(s / 60) % 60)}:${pad2(s % 60)}:${pad2(f)}`; };
-const mmss = s => `${Math.floor(s / 60)}:${pad2(s % 60)}`;
-const SECTION_OF = { top: "intro", hero: "intro", latest: "ig", work: "film0", about: "about", services: "svc", contact: "contact" };
-const NLE_MENU = [["intro", "nle.home"], ["ig", "nav.latest"], ["film0", "nav.work"], ["about", "nav.about"], ["svc", "nav.services"], ["contact", "nav.contact"]];
-// dur: タイムライン上の長さ（作品は YouTube の実際の長さ）/ w: スクロール量（画面何枚ぶんか）
-const NLE = [
-  { key: "intro", kind: "title", dur: 90, w: 1 },
-  { key: "ig", kind: "ig", dur: 180, w: 1.2 },
-  ...WORKS.map((x, i) => ({ key: "film" + i, kind: "film", i, dur: toSec(x.dur), w: 1 })),
-  { key: "about", kind: "about", dur: 150, w: 1.6 },
-  { key: "svc", kind: "svc", dur: 150, w: 1.5 },
-  { key: "contact", kind: "contact", dur: 120, w: 1.4 },
-];
-let nleTotal = 0, nleW = 0;
-NLE.forEach(c => { c.start = nleTotal; nleTotal += c.dur; c.ws = nleW; nleW += c.w; });
-const nleIdx = key => NLE.findIndex(c => c.key === key);
-let nleCur = -1, nlePlaying = -1, nleMontage = null, nleShot = 0, nleScrubW = [], nlePlayers = {}, nlePlayTimer = null;
-const clipName = c => c.kind === "film" ? WORKS[c.i].title : t("nle.c." + c.key);
-const kindName = c => t("nle.kind." + c.kind);
-const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
-
-/* ---------- プレビュー画面の中身（クリップごと） ---------- */
-function monPanel(c) {
-  if (c.kind === "title") return `
-    <div class="mp-montage" id="nleMontage"></div>
-    <div class="ttl">
-      <div class="eb">${t("hero.eyebrow")}</div>
-      <h2>Iván<br><em>Lozano</em></h2>
-      <p>${t("hero.lead")}</p>
-      <div class="mp-row"><button type="button" class="btn solid" data-jump="${nleIdx("film0")}">${t("hero.cta1")}</button><button type="button" class="btn ghost" data-jump="${nleIdx("contact")}">${t("hero.cta2")}</button></div>
-    </div>
-    <div class="mp-hint">${t("nle.scroll")}</div>`;
-  if (c.kind === "ig") return `
-    <div class="ig-hd">${IG_ICON}<span class="ttl2">${t("latest.title")}</span>
-      <button type="button" data-igstep="-1" aria-label="Anterior / Previous">←</button><button type="button" data-igstep="1" aria-label="Siguiente / Next">→</button></div>
-    <div class="mp-ig-row" id="nleIg">${IG_POSTS.map(p => `
-      <figure class="ig-item">
-        <div class="ig-media"><span class="ig-badge">${IG_ICON}</span><iframe data-src="https://www.instagram.com/reel/${p.id}/embed/" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media; picture-in-picture" title="Instagram"></iframe></div>
-        <figcaption class="ig-cap"><span>${igDate(p.date)}</span><a href="https://www.instagram.com/reel/${p.id}/" target="_blank" rel="noopener">${t("ig.open")}</a></figcaption>
-      </figure>`).join("")}</div>`;
-  if (c.kind === "film") {
-    const w = WORKS[c.i];
-    return `
-    <div class="mf" style="--fx:${w.fx}"><img alt="" src="https://i.ytimg.com/vi/${w.id}/hqdefault.jpg"><div class="bgvid"><div class="yt"></div></div></div>
-    <div class="mf-lower">
-      <div class="mf-no">${t("film.no")} ${pad2(c.i + 1)} / ${pad2(WORKS.length)} · ${w.tag[lang]}</div>
-      <h3 class="mf-title">${esc(w.title)}</h3>
-      <div class="mf-meta">${w.year} · ${w.dur} · Dir. Iván Lozano</div>
-      <button type="button" class="btn solid" data-video="${w.id}" data-title="${esc(w.title)}">${t("film.watch")}</button>
-    </div>`;
-  }
-  if (c.kind === "about") return `
-    <div class="ab-id"><img src="assets/ivan-ig.jpg" alt="Iván Lozano"><div><b>Iván Lozano</b><span>${t("about.role")}</span></div></div>
-    <div><p class="ab-big" id="nleScrub">${t("about.big")}</p><div class="ab-q">“Ayudo a artistas y marcas a conectar con su público.”</div></div>`;
-  if (c.kind === "svc") return `
-    <div class="sv-hd"><h3>${t("svc.title")}</h3><span class="st">${t("cs.stamp")}</span></div>
-    <div class="sv-grid">${SERVICES.map((x, i) => `
-      <button type="button" class="sv${csSel.has(i) ? " sel" : ""}" data-svc2="${i}" aria-pressed="${csSel.has(i)}">
-        <span class="pic"><img alt="" data-ref="${x.ref}" src="https://i.ytimg.com/vi/${x.ref}/hqdefault.jpg"></span>
-        <span class="ck" aria-hidden="true">✓</span>
-        <span class="sv-t"><small>${t("cs.scene")} ${pad2(i + 1)} · ${x.slug[lang]}</small><b>${x.t[lang]}</b></span>
-      </button>`).join("")}</div>
-    <div class="sv-hint">${t("nle.pick")}</div>`;
-  return `
-    <div class="ex-win">
-      <div class="ex-bar"><span>${t("nle.export")}</span><span>${t("nle.file")}</span></div>
-      <div class="ex-body">
-        <div class="ex-k">${t("post.label")}</div>
-        <h3 class="ex-title">${t("post.title")}</h3>
-        <div class="ex-bill">${t("post.bill")}</div>
-        <div class="ex-prog"><span id="exBar"></span></div>
-        <div class="ex-st" id="exSt"></div>
-        <div class="ex-row"><a class="btn solid" href="mailto:ivanlozanofilms@gmail.com?subject=${encodeURIComponent(t("post.subject"))}">${t("post.cta")}</a><a class="ex-mail" href="mailto:ivanlozanofilms@gmail.com">ivanlozanofilms@gmail.com</a></div>
-      </div>
-    </div>
-    <div class="ex-tbc">${t("post.tbc")}<span class="dots"><span>.</span><span>.</span><span>.</span></span></div>`;
-}
-
-/* ---------- インスペクター（いま映っているクリップの情報） ---------- */
-const kv = rows => `<dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
-const ytLink = `<a href="https://www.youtube.com/@ivanlozanofilms" target="_blank" rel="noopener">@ivanlozanofilms ↗</a>`;
-const igLink = `<a href="https://www.instagram.com/ivanlozanofilms/" target="_blank" rel="noopener">@ivanlozanofilms ↗</a>`;
-function inspHTML(c) {
-  const head = `<div class="kind k-${c.kind}">${kindName(c)}</div><h4>${esc(clipName(c))}</h4>`;
-  if (c.kind === "title") return head + kv([[t("nle.k.role"), "Filmmaker"], [t("nle.k.loc"), t("nle.v.loc")], [t("nle.k.formats"), t("marquee").join(" · ")], ["YouTube", ytLink], ["Instagram", igLink]]) + `<p class="opt">${t("hero.lead")}</p>`;
-  if (c.kind === "ig") return head + kv([[t("nle.k.src"), "Instagram"], [t("nle.k.clips"), IG_POSTS.length], [t("nle.k.last"), igDate(IG_POSTS[0].date)]]) + `<p>${t("ig.text")}</p><a class="btn ghost" href="https://www.instagram.com/ivanlozanofilms/" target="_blank" rel="noopener">${t("ig.btn")}</a>`;
-  if (c.kind === "film") {
-    const w = WORKS[c.i];
-    return head + kv([[t("nle.k.year"), w.year], [t("nle.k.dur"), w.dur], [t("nle.k.type"), w.tag[lang]], [t("nle.k.dir"), "Iván Lozano"], [t("shot"), `<span id="inspShot">${t("shot.wide")}</span>`]]) +
-      `<div class="btns"><button type="button" class="btn solid" data-video="${w.id}" data-title="${esc(w.title)}">${t("film.watch")}</button><a class="btn ghost" href="https://www.youtube.com/watch?v=${w.id}" target="_blank" rel="noopener">${t("nle.yt")}</a></div>`;
-  }
-  if (c.kind === "about") return head + `<p>${t("about.p1")}</p><p class="opt">${t("about.p2")}</p>
-    <div class="sec opt">${t("nle.k.bio")}</div><ul class="tl2 opt">${TIMELINE.map(x => `<li><span class="y">${x.yr}</span><span>${x.ev[lang]}<small>${x.sub[lang]}</small></span></li>`).join("")}</ul>
-    <div class="sec opt">${t("about.collabs")}</div><div class="chips2 opt"><span>ARYAN</span><span>Torresanto</span><span>Paula Muñoz Suarez</span></div>
-    <a class="btn ghost" href="https://www.instagram.com/ivanlozanofilms/" target="_blank" rel="noopener">${t("ig.btn")}</a>`;
-  if (c.kind === "svc") return head + kv([[t("cs.k1"), t("cs.v1")], [t("cs.k2"), "Iván Lozano"], [t("cs.k3"), t("cs.v3")]]) +
-    `<div class="sec">${t("cs.plan")}</div><div class="plan" id="nlePlan"></div><a class="btn solid" id="nleSend" href="mailto:ivanlozanofilms@gmail.com">${t("cs.send")}</a><p class="opt">${t("cs.note")}</p>`;
-  return head + kv([["Email", `<a href="mailto:ivanlozanofilms@gmail.com">ivanlozanofilms@gmail.com</a>`], ["Instagram", igLink], ["YouTube", ytLink], [t("cr.for"), t("cr.forv")]]) + `<p>${t("post.tbcSub")}</p>`;
-}
-
-/* ---------- タイムライン ---------- */
-function waveSvg() {
-  let seed = 11;
-  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  const N = 420; let d = "";
-  for (let j = 0; j < N; j++) {
-    const s = (j + .5) / N * nleTotal, c = NLE.find(x => s >= x.start && s < x.start + x.dur) || NLE[0];
-    const h = Math.max(.6, (c.kind === "film" ? 15 : 8) * (.3 + rnd() * .7));
-    const x = ((j + .5) / N * 1000).toFixed(1);
-    d += `M${x} ${(20 - h).toFixed(1)}V${(20 + h).toFixed(1)}`;
-  }
-  return `<svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>`;
-}
-function renderTimelineNle() {
-  const pct = s => (s / nleTotal * 100).toFixed(3) + "%";
-  let ticks = "";
-  for (let s = 0; s <= nleTotal; s += 60) ticks += `<i class="${s % 300 === 0 ? "maj" : ""}" style="left:${pct(s)}">${s % 300 === 0 && s > 0 ? `<span>${tcOf(s).slice(0, 8)}</span>` : ""}</i>`;
-  const marks = NLE_MENU.map(([k, l]) => `<button type="button" class="mk" style="left:${pct(NLE[nleIdx(k)].start)}" data-jump="${nleIdx(k)}" aria-label="${t(l)}"><span>${t(l)}</span></button>`).join("");
-  const v1 = NLE.map((c, k) => `<button type="button" class="clip k-${c.kind}" data-jump="${k}" data-k="${k}" style="left:${pct(c.start)};width:${pct(c.dur)}"${c.kind === "film" ? ` data-thumb="${WORKS[c.i].id}"` : ""} aria-label="${esc(clipName(c))}"><span>${esc(clipName(c))}</span></button>`).join("");
-  const ig = NLE[nleIdx("ig")], ab = NLE[nleIdx("about")], ct = NLE[nleIdx("contact")], seg = ig.dur / IG_POSTS.length;
-  const sm = (s, d, cls, l) => `<span class="clip sm ${cls}" style="left:${pct(s)};width:${pct(d)}"><span>${l}</span></span>`;
-  const v2 = sm(NLE[0].start + 4, NLE[0].dur - 8, "k-gfx", t("nle.t.title")) + IG_POSTS.map((p, j) => sm(ig.start + j * seg + 2, seg - 4, "k-ig", "IG")).join("") + sm(ab.start + 6, 50, "k-gfx", t("nle.t.lower")) + sm(ct.start + 4, ct.dur - 8, "k-gfx", t("nle.t.credits"));
-  const a2 = sm(0, ig.start + ig.dur, "k-aud", t("nle.t.music")) + NLE.filter(c => c.kind === "film").map(c => sm(c.start, c.dur, "k-aud2", esc(WORKS[c.i].title))).join("") + sm(ab.start, nleTotal - ab.start, "k-aud", t("nle.t.ambient"));
-  $("#tlBody").innerHTML = `
-    <div class="tl-heads" aria-hidden="true"><div class="th"></div><div class="th v2"><i></i>V2</div><div class="th"><i></i>V1</div><div class="th"><i></i>A1</div><div class="th a2"><i></i>A2</div></div>
-    <div class="tl-area">
-      <div class="ruler">${ticks}${marks}</div>
-      <div class="lane v2" aria-hidden="true">${v2}</div>
-      <div class="lane v1">${v1}</div>
-      <div class="lane a1" aria-hidden="true">${waveSvg()}</div>
-      <div class="lane a2" aria-hidden="true">${a2}</div>
-      <div class="playhead" id="playhead"><b></b></div>
-    </div>`;
-  $$("#tlBody .clip[data-thumb]").forEach(el => { el.style.backgroundImage = `url('https://i.ytimg.com/vi/${el.dataset.thumb}/mqdefault.jpg')`; });
-}
-
-/* ---------- 全体を描く（言語を変えたときも） ---------- */
-function renderNle() {
-  $("#nleScroll").style.height = `${nleW * 100}vh`;
-  $("#nleScroll").style.height = `${nleW * 100}svh`;
-  $("#nleMenu").innerHTML = NLE_MENU.map(([k, l]) => `<button type="button" data-jump="${nleIdx(k)}" data-sec="${k}">${t(l)}</button>`).join("");
-  $("#nleBin").innerHTML = NLE.map((c, k) => `<li><button type="button" class="bin-it k-${c.kind}" data-jump="${k}"><span class="chip"></span><span class="nm">${esc(clipName(c))}</span><span class="du">${mmss(c.dur)}</span></button></li>`).join("");
-  $("#binCount").textContent = `${NLE.length} ${t("nle.items")}`;
-  $("#monTot").textContent = tcOf(nleTotal);
-  Object.values(nlePlayers).forEach(pr => pr.then(p => { try { p.destroy(); } catch (e) {} }));
-  nlePlayers = {}; nlePlaying = -1;
-  $("#monScreen").innerHTML = NLE.map((c, k) => `<div class="mp mp-${c.kind === "title" ? "intro" : c.kind}" data-k="${k}">${monPanel(c)}</div>`).join("") + `<div class="mon-safe" aria-hidden="true"></div><div class="mon-tag" id="monTag"></div>`;
-  $$("#monScreen .mp-film").forEach(el => { const c = NLE[+el.dataset.k]; bestThumb(WORKS[c.i].id).then(src => { $("img", el).src = src; }); });
-  $$("#monScreen img[data-ref]").forEach(im => bestThumb(im.dataset.ref).then(src => { im.src = src; }));
-  const sc = $("#nleScrub");
-  if (sc) {
-    const nodes = [...sc.childNodes]; sc.innerHTML = "";
-    nodes.forEach(n => { const em = n.nodeType === 1; n.textContent.split(/(\s+)/).forEach(part => { if (!part) return; if (/^\s+$/.test(part)) { sc.appendChild(document.createTextNode(" ")); return; } const s = document.createElement("span"); s.className = "sw" + (em ? " em" : ""); s.textContent = part; sc.appendChild(s); }); });
-    nleScrubW = $$(".sw", sc);
-  }
-  renderTimelineNle();
-  nleShot = 0; nleCutMontage(true);
-  nleCur = -1; nleUpdate();
-}
-
-/* ---------- 題名クリップのモンタージュ ---------- */
-function nleCutMontage(first) {
-  const box = $("#nleMontage"); if (!box) return;
-  if (!first) nleShot = (nleShot + 1) % SHOTS.length;
-  const s = SHOTS[nleShot];
-  const el = document.createElement("div");
-  el.className = "shot on";
-  el.style.cssText = `--pos:${s.close ? s.w.fx : "50% 50%"};--s0:${s.close ? 1.35 : 1};--s1:${s.close ? 1.42 : 1.06};background-image:url('https://i.ytimg.com/vi/${s.w.id}/hqdefault.jpg')`;
-  bestThumb(s.w.id).then(src => { el.style.backgroundImage = `url('${src}')`; });
-  box.replaceChildren(el);
-}
-
-/* ---------- スクロール → 再生ヘッド ---------- */
-const nlePanel = k => $(`#monScreen .mp[data-k="${k}"]`);
-function nleUpdate() {
-  if (theme !== "modern") {
-    if (nleCur !== -1) { nlePlay(-1); clearInterval(nleMontage); nleCur = -1; }
-    return;
-  }
-  if (!$("#playhead")) return;
-  const sc = $("#nleScroll"), r = sc.getBoundingClientRect();
-  const span = Math.max(1, sc.offsetHeight - innerHeight);
-  const pos = Math.max(0, Math.min(.99999, -r.top / span)) * nleW;
-  let k = NLE.findIndex(c => pos >= c.ws && pos < c.ws + c.w); if (k < 0) k = NLE.length - 1;
-  const c = NLE[k], within = (pos - c.ws) / c.w, time = c.start + within * c.dur;
-  $("#playhead").style.left = (time / nleTotal * 100) + "%";
-  $("#monTc").textContent = $("#tlTc").textContent = tcOf(time);
-  if (k !== nleCur) nleSwitch(k);
-  const mp = nlePanel(k);
-  if (c.kind === "film") {
-    const close = within >= .5;
-    if (mp.classList.contains("close") !== close) {
-      mp.classList.toggle("close", close);
-      $("#monTag").textContent = `${t("shot")} ${close ? 2 : 1} — ${t(close ? "shot.close" : "shot.wide")}`;
-      const s = $("#inspShot"); if (s) s.textContent = t(close ? "shot.close" : "shot.wide");
-    }
-  }
-  if (c.kind === "about") { const lit = Math.round(Math.min(1, reduced ? 1 : within * 1.6) * nleScrubW.length); nleScrubW.forEach((w, i) => w.classList.toggle("lit", i < lit)); }
-  if (c.kind === "contact") {
-    const pr = reduced ? 1 : Math.min(1, within / .5);
-    $("#exBar").style.width = (pr * 100) + "%";
-    $("#exSt").textContent = pr >= 1 ? t("nle.ready") : `${t("nle.render")} — ${Math.round(pr * 100)}%`;
-    mp.classList.toggle("done", pr >= 1);
-  }
-}
-function nleSwitch(k) {
-  const first = nleCur === -1; nleCur = k;
-  const c = NLE[k];
-  $$("#monScreen .mp").forEach(el => el.classList.toggle("on", +el.dataset.k === k));
-  $$("#tlBody .clip[data-k]").forEach(el => el.classList.toggle("cur", +el.dataset.k === k));
-  $$("#nleBin .bin-it").forEach(el => el.classList.toggle("cur", +el.dataset.jump === k));
-  const sec = c.kind === "film" ? "film0" : c.key;
-  $$("#nleMenu button").forEach(b => b.classList.toggle("cur", b.dataset.sec === sec));
-  $("#monName").textContent = clipName(c);
-  $("#monTag").textContent = c.kind === "film" ? `${t("shot")} 1 — ${t("shot.wide")}` : "";
-  if (c.kind === "film") nlePanel(k).classList.remove("close");
-  $("#nleInsp").innerHTML = inspHTML(c);
-  $("#nleInsp").scrollTop = 0;
-  if (c.kind === "svc") { $$("#monScreen [data-svc2]").forEach(b => { const on = csSel.has(+b.dataset.svc2); b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on); }); updateNlePlan(); }
-  if (c.kind === "ig") $$("#nleIg iframe[data-src]").forEach(f => { f.src = f.dataset.src; f.removeAttribute("data-src"); });
-  clearInterval(nleMontage);
-  if (c.kind === "title" && !reduced) nleMontage = setInterval(() => { if (!document.hidden) nleCutMontage(); }, 2400);
-  nlePlay(c.kind === "film" ? c.i : -1);
-  if (!first && !reduced) { const s = $("#monScreen"); s.classList.add("cut"); setTimeout(() => s.classList.remove("cut"), 70); }
-}
-function nlePlay(i) {
-  if (i === nlePlaying) return;
-  nlePlaying = i;
-  clearTimeout(nlePlayTimer);
-  Object.entries(nlePlayers).forEach(([j, pr]) => pr.then(p => { try { +j === i ? p.playVideo() : p.pauseVideo(); } catch (e) {} }));
-  if (i >= 0 && motionOK && !nlePlayers[i]) {
-    // スクロールで素通りした作品の分まで読み込まないよう、少し留まってから作る
-    nlePlayTimer = setTimeout(() => {
-      if (nlePlaying !== i || nlePlayers[i]) return;
-      const el = nlePanel(NLE.findIndex(c => c.kind === "film" && c.i === i));
-      nlePlayers[i] = bgPlayer($(".yt", el), $(".bgvid", el), WORKS[i].id, WORKS[i].start || 0);
-    }, 450);
-  }
-}
-function updateNlePlan() {
-  const picked = SERVICES.filter((_, i) => csSel.has(i)).map(x => x.t[lang]);
-  const plan = $("#nlePlan"), send = $("#nleSend");
-  if (plan) plan.innerHTML = picked.length ? picked.join(" + ") : t("cs.none");
-  if (send) send.href = $("#csSend").href;
-}
-
-/* ---------- 操作: クリップへ飛ぶ・前後・再生 ---------- */
-function nleJump(k, instant) {
-  k = Math.max(0, Math.min(NLE.length - 1, k));
-  const sc = $("#nleScroll"), span = sc.offsetHeight - innerHeight;
-  const top = sc.getBoundingClientRect().top + scrollY + (NLE[k].ws + .03) / nleW * span;
-  scrollTo({ top, behavior: instant || reduced ? "instant" : "smooth" });
-}
-document.addEventListener("click", e => {
-  if (theme !== "modern") return;
-  const j = e.target.closest("[data-jump]");
-  if (j) { e.preventDefault(); nleJump(+j.dataset.jump); return; }
-  const sv = e.target.closest("[data-svc2]");
-  if (sv) {
-    const i = +sv.dataset.svc2;
-    csSel.has(i) ? csSel.delete(i) : csSel.add(i);
-    sv.classList.toggle("sel", csSel.has(i)); sv.setAttribute("aria-pressed", csSel.has(i));
-    renderServices(); updateNlePlan(); return;
-  }
-  const st = e.target.closest("[data-igstep]");
-  if (st) { const row = $("#nleIg"), it = row.querySelector(".ig-item"); row.scrollBy({ left: +st.dataset.igstep * ((it?.offsetWidth || 200) + 12), behavior: "smooth" }); }
-});
-$("#tpPrev").addEventListener("click", () => nleJump(nleCur - 1));
-$("#tpNext").addEventListener("click", () => nleJump(nleCur + 1));
-$("#tpPlay").addEventListener("click", () => {
-  const c = NLE[nleCur];
-  if (c && c.kind === "film") openVideo(WORKS[c.i].id, WORKS[c.i].title); else nleJump(nleCur + 1);
-});
-document.addEventListener("keydown", e => {
-  if (theme !== "modern" || modal.classList.contains("open") || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.target.closest && e.target.closest("input, textarea, select")) return;
-  if (e.key === "ArrowRight") { e.preventDefault(); nleJump(nleCur + 1); }
-  if (e.key === "ArrowLeft") { e.preventDefault(); nleJump(nleCur - 1); }
-});
-let nleTicking = false;
-addEventListener("scroll", () => { if (!nleTicking) { nleTicking = true; requestAnimationFrame(() => { nleTicking = false; nleUpdate(); }); } }, { passive: true });
-addEventListener("resize", () => nleUpdate());
 
 /* ---------- オープニング ---------- */
 function runIntro(done) {
@@ -1880,13 +1252,7 @@ function runIntro(done) {
   buildMontage();
   runIntro(() => {
     document.body.classList.add("ready"); runMontage();
-    const hk = decodeURIComponent(location.hash.slice(1));
-    if (theme === "modern" && SECTION_OF[hk]) {   // Moderno では #work などをタイムラインのクリップに読み替える
-      const go = () => nleJump(nleIdx(SECTION_OF[hk]), true);
-      setTimeout(go, 0);
-      if (document.readyState !== "complete") addEventListener("load", () => setTimeout(go, 0), { once: true });
-    }
-    const target = theme !== "modern" && location.hash && document.getElementById(hk);
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (target) {
       const go = () => { document.documentElement.style.scrollBehavior = "auto"; target.scrollIntoView(); document.documentElement.style.scrollBehavior = ""; };
       setTimeout(go, 0);
