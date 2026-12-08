@@ -423,27 +423,30 @@
   html[data-theme="classic"] .ig-cap, html[data-theme="classic"] .film-head, html[data-theme="classic"] .film-meta, html[data-theme="classic"] .casting-top, html[data-theme="classic"] .collabs .lbl, html[data-theme="classic"] .credits .role, html[data-theme="classic"] .postcredits, html[data-theme="classic"] .poster .ks, html[data-theme="classic"] .poster .bill, html[data-theme="classic"] .tbc small, html[data-theme="classic"] .casting-quote small, html[data-theme="classic"] .shot-tag, html[data-theme="classic"] footer { font-style: italic; font-size: 15px; letter-spacing: .08em; text-transform: none; }
   html[data-theme="classic"] .timeline .yr { font-family: var(--serif); font-size: 15px; }
   /* フィルモグラフィー: 1.37:1 の画面と中央の題名 */
-  /* Moderno: 6本をフィルムのコマとして横に並べ、スクロールで送る */
-  html:not([data-theme="classic"]) .films-stage { display: flex; align-items: center; padding-top: 56px; }
-  html:not([data-theme="classic"]) .films-stage.cut .cutframe { visibility: hidden; }
-  html:not([data-theme="classic"]) .reel { position: relative; inset: auto; display: flex; gap: 14px; padding: 36px 50vw; margin-bottom: 190px; background: #0a0a0b; border-block: 1px solid rgba(242,239,233,.08); transform: translateX(var(--x, 0px)); will-change: transform; }
-  html:not([data-theme="classic"]) .reel::before, html:not([data-theme="classic"]) .reel::after { content: ""; position: absolute; left: 0; right: 0; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Crect x='7' y='5' width='14' height='12' rx='2.5' fill='%23f2efe9' fill-opacity='.82'/%3E%3C/svg%3E") 0 0 / 28px 22px repeat-x; }
-  html:not([data-theme="classic"]) .reel::before { top: 6px; } html:not([data-theme="classic"]) .reel::after { bottom: 6px; }
-  html:not([data-theme="classic"]) .film { position: relative; inset: auto; flex: 0 0 var(--fw); visibility: visible; --fw: min(76vw, calc((100svh - 430px) * 2.39)); }
-  html:not([data-theme="classic"]) .film-inner { position: static; display: block; padding: 0; }
-  html:not([data-theme="classic"]) .film-head { width: auto; margin: 0 0 8px; font-size: 10px; }
-  html:not([data-theme="classic"]) .film-frame { width: 100%; transition: filter .35s; }
-  html:not([data-theme="classic"]) .film:not(.on) .film-frame { filter: grayscale(1) brightness(.4); }
-  html:not([data-theme="classic"]) .film:not(.on) .film-head { opacity: .45; }
-  html:not([data-theme="classic"]) .film-info { display: block; position: absolute; left: 0; right: 0; top: calc(100% + 64px); visibility: hidden; }
-  html:not([data-theme="classic"]) .film.on .film-info { visibility: visible; }
-  html:not([data-theme="classic"]) .films-stage.moving .film-info { visibility: hidden; }
-  html:not([data-theme="classic"]) .film-title { width: auto; margin: 0; padding: 0; font-size: clamp(40px, 5.4vw, 88px); text-shadow: none; }
-  html:not([data-theme="classic"]) .film-foot { width: auto; margin-top: 16px; }
+  /* Moderno: 6本を大きなコマで縦に並べる。ふつうに下へスクロールすれば順に見られる */
+  html:not([data-theme="classic"]) .films { height: auto; padding: 0 var(--pad) clamp(60px, 8vw, 120px); }
+  html:not([data-theme="classic"]) .films-stage { position: static; height: auto; min-height: 0; overflow: visible; }
+  html:not([data-theme="classic"]) .films-stage .cutframe { display: none; }
+  html:not([data-theme="classic"]) .reel { position: static; display: flex; flex-direction: column; gap: clamp(72px, 11vw, 168px); }
+  html:not([data-theme="classic"]) .film { position: relative; inset: auto; visibility: visible; --fw: 100%; }
+  html:not([data-theme="classic"]) .film-inner { position: static; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); grid-template-areas: "head ." "frame info"; column-gap: clamp(24px, 3.4vw, 56px); padding: 0; }
+  html:not([data-theme="classic"]) .film:nth-child(even) .film-inner { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); grid-template-areas: ". head" "info frame"; }
+  html:not([data-theme="classic"]) .film-head { grid-area: head; width: auto; margin: 0 0 14px; }
+  html:not([data-theme="classic"]) .film-frame { grid-area: frame; width: 100%; transition: filter .5s, transform .6s cubic-bezier(.2, .7, .2, 1); }
+  html:not([data-theme="classic"]) .film:not(.on) .film-frame { filter: brightness(.55) saturate(.6); }
+  html:not([data-theme="classic"]) .film:hover .film-frame { transform: scale(1.012); }
+  html:not([data-theme="classic"]) .film-info { grid-area: info; display: flex; flex-direction: column; justify-content: flex-end; }
+  html:not([data-theme="classic"]) .film-title { width: auto; margin: 0; padding: 0; font-size: clamp(36px, 4.2vw, 76px); line-height: .95; text-shadow: none; }
+  html:not([data-theme="classic"]) .film-title .w > span { visibility: visible; }
+  html:not([data-theme="classic"]) .film-foot { width: auto; margin-top: 20px; flex-direction: column; align-items: flex-start; gap: 18px; }
+  html:not([data-theme="classic"]) .film-meta span + span::before { margin: 0 8px; }
+  html:not([data-theme="classic"]) .film .btn { visibility: visible; }
   html:not([data-theme="classic"]) .film-count { display: none; }
-  @media (max-width: 720px) {
-    html:not([data-theme="classic"]) .film { --fw: 84vw; }
-    html:not([data-theme="classic"]) .reel { margin-bottom: 230px; gap: 10px; }
+  @media (max-width: 860px) {
+    html:not([data-theme="classic"]) .film-inner, html:not([data-theme="classic"]) .film:nth-child(even) .film-inner { grid-template-columns: 1fr; grid-template-areas: "head" "frame" "info"; }
+    html:not([data-theme="classic"]) .film-frame { aspect-ratio: 16 / 9; }
+    html:not([data-theme="classic"]) .film-info { margin-top: 18px; }
+    html:not([data-theme="classic"]) .film-foot { flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; }
   }
   html[data-theme="classic"] .film { --fw: min(100%, calc((100svh - 380px) * 1.37)); }
   html[data-theme="classic"] .film-frame { aspect-ratio: 1.37 / 1; }
@@ -492,22 +495,8 @@
   html:not([data-theme="classic"]) #h1b { transform: translateX(var(--split, 0px)); }
   html:not([data-theme="classic"]) .hero .eyebrow, html:not([data-theme="classic"]) .hero-sub { opacity: var(--fade, 1); }
   html:not([data-theme="classic"]) .frame, html:not([data-theme="classic"]) .shot-label { opacity: var(--frameo, 1); }
-  /* 2. スクロールの勢いで、作品のコマや写真が斜めにしなる */
-  html:not([data-theme="classic"]) .ig-media, html:not([data-theme="classic"]) .film-frame, html:not([data-theme="classic"]) .cs-scene .ref .pic, html:not([data-theme="classic"]) .casting .avatar { transform: skewY(var(--sk, 0deg)) scaleY(var(--sy, 1)); }
-  /* 3. 章が変わるとき、赤と黒の帯が画面を横切る */
-  .wipe { position: fixed; inset: 0; z-index: 250; pointer-events: none; overflow: hidden; visibility: hidden; }
-  .wipe.go { visibility: visible; }
-  .wipe .wr, .wipe .wb { position: absolute; top: -10%; bottom: -10%; left: 0; transform: translateX(-120%) skewX(-12deg); }
-  .wipe .wr { width: 30vw; background: var(--accent); }
-  .wipe .wb { width: max(72vw, 460px); background: #0b0b0c; display: flex; align-items: center; padding-left: 8vw; overflow: hidden; }
-  .wipe .wb span { transform: skewX(12deg); font-family: var(--serif); font-style: italic; font-size: clamp(40px, 7vw, 112px); line-height: 1; color: var(--fg); white-space: nowrap; }
-  .wipe.go .wr { animation: wipeX .64s cubic-bezier(.7, 0, .25, 1) both; }
-  .wipe.go .wb { animation: wipeX .64s cubic-bezier(.7, 0, .25, 1) .06s both; }
-  @keyframes wipeX { from { transform: translateX(-120%) skewX(-12deg); } to { transform: translateX(calc(100vw + 20%)) skewX(-12deg); } }
-  html[data-theme="classic"] .wipe { display: none; }
   @media (prefers-reduced-motion: reduce) {
     html:not([data-theme="classic"]) .hero { height: 100svh; }
-    .wipe { display: none; }
   }
 </style>
 </head>
@@ -521,7 +510,6 @@
 </div>
 
 <div id="flash"></div>
-<div class="wipe" id="wipe" aria-hidden="true"><div class="wr"></div><div class="wb"><span id="wipeLabel"></span></div></div>
 <div class="hud" aria-hidden="true">
   <span class="scene" id="scene"></span>
   <span class="progress" id="progress"></span>
@@ -1038,25 +1026,13 @@ function observeReveal() { $$(".reveal:not(.in), [data-split]:not(.in)").forEach
 const SCENES = ["hero", "latest", "work", "about", "services", "contact"];
 let currentScene = "hero";
 const sceneIO = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { const prev = currentScene; currentScene = e.target.dataset.scene; updateScene(); if (prev !== currentScene) wipeTo(currentScene); }
+  if (e.isIntersecting) { currentScene = e.target.dataset.scene; updateScene(); }
 }), { rootMargin: "-50% 0px -50% 0px" });
 $$("[data-scene]").forEach(s => sceneIO.observe(s));
-let lastWipe = 0;
-function wipeTo(scene) {
-  if (theme === "classic" || reduced || !document.body.classList.contains("ready")) return;
-  const now = performance.now();
-  if (now - lastWipe < 1200) return;   // メニューで遠くへ飛んだときに何度も出さない
-  lastWipe = now;
-  const n = SCENES.indexOf(scene);
-  $("#wipeLabel").textContent = n === 0 ? t("scene.hero") : `${t("scene.prefix")} ${ROMAN[n]} — ${t("scene." + scene)}`;
-  const w = $("#wipe");
-  w.classList.remove("go"); void w.offsetWidth; w.classList.add("go");
-  clearTimeout(w._t); w._t = setTimeout(() => w.classList.remove("go"), 800);
-}
 function updateScene() {
   const n = SCENES.indexOf(currentScene);
   let label = n === 0 ? t("scene.hero") : `${t("scene.prefix")} ${ROMAN[n]} — ${t("scene." + currentScene)}`;
-  if (currentScene === "work" && playingFilm >= 0) label = `${t("scene.prefix")} II — ${WORKS[playingFilm].title} · ${t("shot")} ${shownShot === "close" ? 2 : 1}`;
+  if (currentScene === "work" && playingFilm >= 0) label = `${t("scene.prefix")} II — ${WORKS[playingFilm].title}` + (theme === "classic" ? ` · ${t("shot")} ${shownShot === "close" ? 2 : 1}` : "");
   $("#scene").textContent = label;
   $(".hud").classList.toggle("on-work", currentScene === "work");
   $$("nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + currentScene));
@@ -1095,6 +1071,7 @@ async function bgPlayer(slot, wrap, id, start) {
 let filmPlayers = {}, shownFilm = -1, shownShot = "", playingFilm = -1;
 function cutFlash() {
   if (reduced) return;
+  if (theme !== "classic") return;
   const st = $("#filmsStage");
   st.classList.add("cut");
   setTimeout(() => st.classList.remove("cut"), 70);
@@ -1157,17 +1134,15 @@ function onScroll() {
     const i = Math.floor(prog * n), within = prog * n - i;
     const inView = fr.top < vh * .5 && fr.bottom > vh * .5;
     if (theme === "classic") {
-      $("#reel").style.setProperty("--x", "0px");
       showFilm(i, within < .5 ? "wide" : "close", inView);
     } else {
-      // 各コマで止まって見せ、区間の最後の3割で次のコマへ送る
-      const m = within < .7 || i === n - 1 ? 0 : (within - .7) / .3;
-      const pos = i + (reduced ? Math.round(m) : m * m * (3 - 2 * m));
-      const fs = $$("#filmsStage .film"), step = fs.length > 1 ? fs[1].offsetLeft - fs[0].offsetLeft : 0;
-      const x = $("#filmsStage").clientWidth / 2 - (fs[0].offsetLeft + pos * step + fs[0].offsetWidth / 2);
-      $("#reel").style.setProperty("--x", `${x}px`);
-      $("#filmsStage").classList.toggle("moving", m > 0 && m < 1);
-      showFilm(Math.round(pos), within < .35 || m > 0 ? "wide" : "close", inView);
+      // 縦並び: 画面の真ん中にいちばん近い1本だけ色を戻し、音なしで流す
+      let best = 0, bd = Infinity;
+      $$("#filmsStage .film-frame").forEach((f, j) => {
+        const r = f.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - vh / 2);
+        if (d < bd) { bd = d; best = j; }
+      });
+      showFilm(best, "wide", fr.top < vh * .6 && fr.bottom > vh * .4);
     }
   }
 
@@ -1181,24 +1156,6 @@ function onScroll() {
 }
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
-// スクロールの速さに合わせて作品のコマや写真を斜めにしならせ、止まると戻す（Moderno のみ）
-let skLastY = scrollY, sk = 0, skRun = false;
-const skRoot = document.documentElement.style;
-function skewLoop() {
-  const v = scrollY - skLastY; skLastY = scrollY;
-  const target = Math.max(-7, Math.min(7, v * .14));
-  sk += (target - sk) * .2;
-  if (Math.abs(sk) < .03 && Math.abs(target) < .03) {
-    sk = 0; skRoot.setProperty("--sk", "0deg"); skRoot.setProperty("--sy", "1"); skRun = false; return;
-  }
-  skRoot.setProperty("--sk", sk.toFixed(2) + "deg");
-  skRoot.setProperty("--sy", (1 + Math.min(.1, Math.abs(sk) * .014)).toFixed(3));
-  requestAnimationFrame(skewLoop);
-}
-addEventListener("scroll", () => {
-  if (theme === "classic" || reduced) return;
-  if (!skRun) { skRun = true; requestAnimationFrame(skewLoop); }
-}, { passive: true });
 addEventListener("resize", onScroll);
 
 /* ---------- 作品を見る（カットで開く） ---------- */
