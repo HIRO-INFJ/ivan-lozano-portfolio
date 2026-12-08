@@ -84,11 +84,9 @@
   /* ---------- HUD ---------- */
   .hud { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; pointer-events: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px var(--pad); font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(242,239,233,.7); mix-blend-mode: difference; visibility: hidden; }
   .ready .hud { visibility: visible; }
-  .hud .rec::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ff3b2f; margin-right: 10px; vertical-align: 1px; animation: blink 1.2s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
-  .hud .tc { margin-left: 18px; font-variant-numeric: tabular-nums; }
   .hud .progress { position: fixed; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); mix-blend-mode: normal; }
-  .hud .scene { visibility: hidden; }
+  .hud .scene { visibility: hidden; margin-left: auto; }
   .hud.on-work .scene { visibility: visible; }
   @media (max-width: 720px) { .hud .scene { display: none; } }
 
@@ -390,7 +388,6 @@
   html[data-theme="classic"] body { font-weight: 400; font-size: 18px; }
   html[data-theme="classic"] body::after { opacity: .1; }
   html[data-theme="classic"] ::selection { background: var(--accent); color: var(--fg); }
-  html[data-theme="classic"] .hud .rec, html[data-theme="classic"] .hud .tc { display: none; }
   html[data-theme="classic"] .hud { font-style: italic; font-size: 14px; letter-spacing: .08em; text-transform: none; }
   html[data-theme="classic"] .hud .progress { height: 1px; }
   html[data-theme="classic"] .marquee, html[data-theme="classic"] .frame, html[data-theme="classic"] .lbar { display: none; }
@@ -497,7 +494,6 @@
 
 <div id="flash"></div>
 <div class="hud" aria-hidden="true">
-  <span><span class="rec">Rec</span><span class="tc" id="tc">00:00:00:00</span></span>
   <span class="scene" id="scene"></span>
   <span class="progress" id="progress"></span>
 </div>
@@ -1023,13 +1019,6 @@ function updateScene() {
   $$("nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + currentScene));
 }
 
-/* ---------- タイムコード ---------- */
-const t0 = performance.now();
-(function tick() {
-  const s = (performance.now() - t0) / 1000, f = Math.floor(s * 24) % 24;
-  $("#tc").textContent = `${pad2(Math.floor(s / 3600))}:${pad2(Math.floor(s / 60) % 60)}:${pad2(Math.floor(s) % 60)}:${pad2(f)}`;
-  requestAnimationFrame(tick);
-})();
 
 /* ---------- YouTube の音なし背景動画（PCのみ） ---------- */
 let ytPromise;
